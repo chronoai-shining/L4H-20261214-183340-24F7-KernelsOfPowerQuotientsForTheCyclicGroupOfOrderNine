@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "0、3、6 都落在 H 中，其他六个元素分别落在 1+H 和 2+H。规范指数 g.val 取 0 至 8。",
+      "clause": "cyclic-group-and-subgroup",
+      "conclusion": "冻结 Lean 固定原文指定的群、子群及其表示。g 的任意整数代表与 g.val 在加上 u⁹=1 后给出同一元素。",
+      "definitions": "ZMod 9 采用加法解释。inH(g) 是存在 h ∈ ZMod 9 使 g=3h，取值恰为 0、3、6。u 的像对应 1，word(g) 用 g.val 作规范指数。",
+      "dependencies": "用 Mathlib 的 ZMod、FreeGroup、自然数幂，以及后续原群的九次幂关系。",
+      "hypotheses": "H 是 3 倍映射的像，具有三个陪集，代表可取 0、1、2。",
+      "nonvacuity": "H 非平凡且为真子群。κ(3)=3 和 κ(3)=6 两种限制都可用于构造满足第 7.1(b) 条件的族。",
+      "quantifiers": "本题固定九阶循环群和其三阶子群。后续群元素、状态代表与输入均取自 ZMod 9。",
+      "scope_and_credit": "冻结 README 第 5 行首句与 Target 第 4 至 7 行对应。Ateş 在第 7.1(b) 题末固定这组参数，第 15 页例 4.12 也写明 H 的三个元素。 https://arxiv.org/pdf/2612.18299v1#page=15 https://arxiv.org/pdf/2612.18299v1#page=33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "h=0 的条件固定 κ(0)。取 g∈H 时平移式表明 κ|H 是加法单同态。其像是 G 的唯一三阶子群 H。",
+      "clause": "admissible-bijections",
+      "conclusion": "θ_a(g₁)+θ_{a+g₁}(g₂) 中的 κ(a+g₁) 消去后等于 θ_a(g₁+g₂)。取 h=0 得 κ(0)=0，故 θ_0=κ。两向构造互逆，逐族量化完整。",
+      "definitions": "余循环式从基态 H 出发给出 κ(a+g)=κ(a)+θ_{H+a}(g)。取 a=h∈H 时，H+h=H，因而 κ(h+g)=κ(h)+κ(g)。",
+      "dependencies": "采用 Equiv 表达双射。由群中的相消与平移恒等式实现论文公式 (9) 的双向参数化。",
+      "hypotheses": "反向令 θ_a(g)=κ(a+g)−κ(a)。若 a′=h+a 且 h∈H，平移等式给 κ(a′+g)−κ(a′)=κ(a+g)−κ(a)。每个 θ_a 是平移、κ、平移的复合，故为双射。",
+      "nonvacuity": "令 κ 将两个非零陪集交换，限制 κ|H 任取 H 的两个自同构之一。每个非基态陪集中先选代表的输出，再由平移式延拓。",
+      "quantifiers": "κ 遍历 ZMod 9 的所有自双射。平移等式遍历所有 h、g，且仅对 h∈H 要求。θ 的式子覆盖每个右陪集代表 a 和每个输入 g。",
+      "scope_and_credit": "冻结 README 第 13 至 17 行与 Target 第 8 至 10 行对应。右陪集状态、双射及余循环来自 Ateş 第 2 页式 (1)、(9)。 https://arxiv.org/pdf/2612.18299v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "g∈H 一定满足保持条件。交换两个非零陪集时，其中每个元素都是不保持的见证。",
+      "clause": "failure-of-coset-preservation",
+      "conclusion": "存在见证恰当且仅当该置换交换 1+H 和 2+H。冻结 Target 保留问题 7.1(b) 的非保持陪集条件。",
+      "definitions": "Lemma 4.2(a) 的 κ(g)∈H+g 等价于 κ(g)−g∈H。Lean 对该成员式取否定。",
+      "dependencies": "使用 inH 的存在式、ZMod 9 的减法及 H 在 G 中的三陪集分解。",
+      "hypotheses": "κ(H)=H，且对任意 a 有 κ(H+a)=H+κ(a)。因此 κ 在三个陪集上诱导一个固定 H 的置换。",
+      "nonvacuity": "可取 κ(1)=2、κ(2)=1，并对两个非零陪集用平移式延拓。κ|H 取恒等或取负都可行。",
+      "quantifiers": "存在 g∈G 使其输出离开原陪集。该 g 独立于下一条的状态和输入见证。",
+      "scope_and_credit": "冻结 README 第 18 行开头与 Target 第 11 行对应。术语来自 Ateş 引理 4.2(a)，量词来自第 7.1(b) 题。 https://arxiv.org/pdf/2612.18299v1#page=8 https://arxiv.org/pdf/2612.18299v1#page=33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "见证可取 a=0、g=1。同一个状态的三次调用保留 a。基态映射在 H 上的迭代可以独立于这项见证。",
+      "clause": "nonidentity-third-iterate",
+      "conclusion": "Lean 保留原题的第二个存在条件。在这组参数中，基态 θ_0=κ 诱导的换位三次后仍为换位，已经提供所需见证。",
+      "definitions": "θ a (θ a (θ a g)) 是函数 θ_a 的三重迭代值。存在一个输入在三次迭代后改变，等价于该自映射的三重迭代与恒等映射不等。",
+      "dependencies": "使用函数应用、函数逐点相等以及 θ 的陪集代表独立性。",
+      "hypotheses": "代表元替换不改变 θ_a，因此对 a∈G 的存在量化覆盖恰当的状态范围。",
+      "nonvacuity": "κ|H 取恒等或取负时，交换非零陪集都保证 κ³(1)∈2+H，故 κ³(1)≠1。",
+      "quantifiers": "存在状态代表 a 和单个输入 g。三次都在同一个由 a 标记的输出映射上复合。",
+      "scope_and_credit": "冻结 README 第 18 行的三次迭代条件与 Target 第 12 行对应。参照第 7.1(b) 题的 some θₓⁿ ≠ id 与第 2 页式 (5) 的复合约定。 https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "h=0 得恒等关系。h=3 的共轭式经平方给出 h=6 的式子，Lean 仍量化 H 中每个元素。",
+      "clause": "base-and-state-relations",
+      "conclusion": "这给出保持 u 的表示等价。u⁹、y·word(h)·y⁻¹·word(κ h)⁻¹ 组成关系集的前两类。u⁹ 将原群关系写成循环群表示。",
+      "definitions": "令 y=x_H。基态过渡关系给 x_{H+t}=u^{−κ(t)} y u^t。对 h∈H，这条过渡关系本身给 y u^h y⁻¹=u^{κ(h)}。",
+      "dependencies": "用 FreeGroup Bool 的两个生成元、循环群表示以及命题 2.1 的状态消去。",
+      "hypotheses": "写 t₁+g=h+t₂，其中 t₁、t₂ 属于横截集，h∈H。用 θ_{H+t₁}(g)=κ(h)+κ(t₂)−κ(t₁)，代入两个状态的消去式。两侧分别得到 u^{−κ(t₁)} y u^h u^{t₂} 和 u^{−κ(t₁)}u^{κ(h)} y u^{t₂}，相消后正是共轭关系。",
+      "nonvacuity": "κ(3)=3 时共轭关系固定 u³。κ(3)=6 时共轭关系将 u³ 取逆。两类都由允许的族实现。",
+      "quantifiers": "原相对表示对每个 a、g 写出过渡关系。稳定字母表示将它们换成对每个 h∈H 的共轭关系，并保留原群的关系。",
+      "scope_and_credit": "冻结 README 第 18 至 20 行与 Target 第 13 至 15 行对应。Ateş 在第 2 页式 (2) 给出相对表示，在第 5 至 6 页命题 2.1 证明并归溯该稳定字母表示。 https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t=0 时 κ(0)=0，故对应关系为 y³=1。t=1、2 的位移均在 H 外，同时两个字也都须立方为单位元。",
+      "clause": "all-state-cube-relations",
+      "conclusion": "三条立方关系覆盖 M₃ 的全部附加幂关系。与前两类关系一并取正规闭包便得到目标商的表示。",
+      "definitions": "由 x_{H+t}=u^{−κ(t)} y u^t 得 u^t x_{H+t} u^{−t}=u^{t−κ(t)}y。因此原来每个状态的立方关系恰等价于 Lean 的相应字的立方为单位元。",
+      "dependencies": "使用 Fin 3、循环群的指数运算和共轭保持幂。公式 (10) 的稳定字母位于 u 的幂之后。",
+      "hypotheses": "t.val 转为 ZMod 9 后给出横截集。借 u⁹=1，使用 word(t−κ(t)) 的规范指数保留正确的乘法次序及模九指数。",
+      "nonvacuity": "取 u、y 为 (Z/3Z)² 的两个标准生成元，全部立方关系都成立且 u 的像阶为三。",
+      "quantifiers": "原文对全部状态施加 x³=1。Fin 3 逐个选择 0、1、2，每种右陪集恰出现一次。",
+      "scope_and_credit": "冻结 README 第 21 至 22 行与 Target 第 16 至 17 行对应。Ateş 的 Mₙ 定义见第 3 页及第 5 页，幂关系替换见第 5 至 6 页式 (10) 及其证明。 https://arxiv.org/pdf/2612.18299v1#page=3 https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "g=0 的代表字是单位元，恒落在 N。用其他整数代表会相差 u 的九次幂的倍数，在商中得到同一像。",
+      "clause": "canonical-map-and-kernel",
+      "conclusion": "Lean 的闭包成员式正是冻结题面的典范映射核。README 中的 copy 指表示所用的原群副本，典范像是否仍为九阶正是所求。",
+      "definitions": "设 F 为两生成元自由群，N 为 relators 的正规闭包。g 映到 u^{g.val} 在 F/N 的商类。g 落在此映射的核中等价于 u^{g.val}∈N。",
+      "dependencies": "用群表示的自由群商构造、Subgroup.normalClosure、规范指数及稳定字母同构。",
+      "hypotheses": "u⁹∈N 使 g↦[u^{g.val}] 成为加法循环群到乘法商群的同态。命题 2.1 的表示同构在每个原群元素上保持这个映射。",
+      "nonvacuity": "映到 (Z/3Z)² 的表示使 u 的像阶为三，故无论 κ|H 取哪种自同构，1 和 2 都不在典范同态的核内。",
+      "quantifiers": "最终对每个已满足前提的 κ 及每个 g∈ZMod 9 检验成员关系。正规闭包由该 κ 的完整关系集生成。",
+      "scope_and_credit": "冻结 README 第 24 行与 Target 第 18 至 19 行对应。Ateş 在第 7.1(b) 题指定 G→Mₙ，第 5 页命题 2.1 的同构固定 G 的表示生成元。 https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 κ(3)=6 时只有 0、3、6 的代表字在闭包中。当 κ(3)=3 时，即使 g 属于 H，两个非零元素的代表字也在闭包外。",
+      "clause": "exact-kernel-classification",
+      "conclusion": "若 κ(3)=3，在 W=(Z/9Z)×(Z/3Z) 上令 u 为沿 e=(1,0) 的平移，y 为 T(x,z)=(x−3z,x+z)，两坐标各自取模。T 循环置换 e、(1,1)、(−2,−1)，三个向量和为零，前两个生成 W，故 T³=1。T 固定 3e，供全部 h∈H 的共轭式使用。对任意 d，先施 T 再平移 d e 的三次迭代是沿 d(e+Te+T²e)=0 的平移，故全部立方关系成立。u 的像阶九，核为 {0}。",
+      "definitions": "若 κ(3)=3，右式化为 g=0。若 κ(3)=6，右式化为 g∈H，因为 0∈H。于是该式同时给出核取两值各自的充要条件。",
+      "dependencies": "用 H 的自同构分类、阶的整除、关系表示的泛性质与有限仿射置换。此处为数学论证与有限交叉核对，Lean 目标作静态审查。",
+      "hypotheses": "若 κ(3)=6，记 v=u³ 的商像。共轭 y 将 v 送至 v⁻¹，且 y³=1，故同一次三重共轭给 v=v⁻¹。由 v³=1 得 v=1，故 H 落在核内。再令 u、y 分别映到 (Z/3Z)² 的两个标准生成元，所有 h、κ(h) 的指数在像中均为零，其余关系亦成立。u 的像阶三迫使核等于 H。",
+      "nonvacuity": "对任意一种 κ|H，取 κ(1)∈2+H、κ(2)∈1+H 并按平移式唯一延拓，得到 3×3=9 个族。两种核都实际出现。用有限枚举核对共有 36 个可容许族，其中 18 个满足冻结前提，并逐点复核 27 点仿射表示的关系。",
+      "quantifiers": "对每个合格 κ、每个 g，Lean 写出双向当且仅当。κ(3) 只能取 3 或 6，因其限制为 H 的自同构。两种限制各有九族。",
+      "scope_and_credit": "冻结 README 第 5 行末句与 Target 第 18 至 20 行对应。Ateş 提出问题并报告上界，κ(3) 的精确判据及其两种置换论证见本题实施件的 targetEvidence，本次逐案复核。 https://arxiv.org/pdf/2612.18299v1#page=33",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "65c7510ba1a39d017d5b670823bbf01c519ea2e4381fb67956c44866369fc1e4",
+  "repository": "lean4human/L4H-20261214-183340-24F7-KernelsOfPowerQuotientsForTheCyclicGroupOfOrderNine",
+  "reviewer_operation": "site-review-oo_65s9VdeHyFjyJXQHOquTlo-BpEFeucujHb48mCu4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "管理审查响应为 HTTP 200，状态为 awaiting_review。修订 1、提交 6d4e684ce0c31ccc4692a959f6b1669af1195244 及 Target 摘要与冻结审查坐标一致。冻结 README 第 1、5、9、13 至 24 行的标题、题面、出处和假设与原业务请求及登记正文逐字一致。双语登记题面和假设与业务请求一致，登记另附学科元数据。冻结 Target、实施件 Target、请求及登记解码后的 Lean 文本四份逐字节一致，含末尾换行。原始 PDF 的 SHA-256 为 cdc1a5478d7daa984c26c7e244423cbbd46c1251f15a19d5cbea18dbcac3c08e，与来源坐标一致。相关上游四件快照的 SHA-256 和 Git blob 摘要均相符。\n\nAteş 在第一版第 33 页第 7.1(b) 题写道 “When κ does not preserve the cosets and some θₓⁿ ≠ id, determine the kernel of G → Mₙ.” 随后指定最小未决实例 “The smallest case we could not decide is G = Z₉, H = 3Z₉, n = 3: for 18 families, permutation representations of M₃ show only that the kernel lies in H.” 引文中的数学符号采用 Unicode 转写。冻结题面将该明确指定的实例单独陈述。因为 H 的阶为三，已报告的上界将所求核限制在 {0} 与 H 两种可能。第 2 页式 (1)、(2)、(9) 规定状态、余循环、双射、相对表示及基态参数化。第 3、5 页定义幂关系商。第 5 至 6 页命题 2.1 及式 (10) 证明与 Target 所用群表示的等价性。第 8 至 9 页引理 4.2(a) 给出陪集保持的判据。 https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=3 https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=6 https://arxiv.org/pdf/2612.18299v1#page=8 https://arxiv.org/pdf/2612.18299v1#page=33\n\n第 15 页例 4.12 处理同一组群与指数参数的一种保持陪集且三次迭代恒等的族。第 24 页命题 5.12(b) 给出一般核上界。第 25 页定理 5.13 的精确结论以保持陪集为前提。第 7.3 题问异陪集条件能否推出保持陪集和正规核条件。固定的 Trureturing 声明及蓝图解析的是这一第 7.3 题。此次证据中第 7.1(b) 题的精确分类来自本题实施件的数学推导，逐条审计重建了两案及核的完备性。所给第 7.1(b) 实施目录提供 Target 与推导记录。此次证据的验证范围为静态 Lean 语义对照和数学复核。 https://arxiv.org/pdf/2612.18299v1#page=15 https://arxiv.org/pdf/2612.18299v1#page=24 https://arxiv.org/pdf/2612.18299v1#page=25 https://arxiv.org/pdf/2612.18299v1#page=33 https://github.com/the-omega-institute/trureturing/blob/b0a0922e8f7ac7633accb1c3c1a2d423ed538588/D5/S3/FiniteGroups/CosetActions/AtesProblem73.lean#L42 https://github.com/the-omega-institute/trureturing/blob/b0a0922e8f7ac7633accb1c3c1a2d423ed538588/Blueprint/D5/S3/FiniteGroups/CosetActions/AtesProblem73.md#L13\n\n论文首页署名、登记作者与 open-as-of 引文的提问者均为 Fırat Ateş。日期 2026 年 12 月 11 日对应第一版的历史开放状态。其余三条登记引文依次定位可容许性及幂关系商、稳定字母表示、陪集保持条件。题面的十八个族和核上界归于论文。精确 κ(3) 判据归于本题 Lean 实施所记录的推导。九个平凡核与九个三阶核由两种限制各三乘三种延拓和上述群表示独立核对。 https://arxiv.org/pdf/2612.18299v1#page=1 https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=8 https://arxiv.org/pdf/2612.18299v1#page=33\n\n按所给第 7.3 题参考件及其所引用的 Daugherty 猜想 6.2 已接受请求复核格式。历史响应为 HTTP 200，后续状态为 submitted，披露审计的 accepted 请求摘要为 315e6207c6f9007c65900b42a7ed421fe0b8058528718f75389f63854738e383，与该请求去掉 agentDisclosure 后的规范 JSON 摘要一致。本件沿用双语纯文字 reading、逐字引用对、review_scope 及审计的 supported 和 matches 字段。",
+  "source_digest": "6c7c965a492ff0924ecb540274e9e713ab081e96cb8ff69cdfb9553c7616c495",
+  "target_id": "proposition"
+}
