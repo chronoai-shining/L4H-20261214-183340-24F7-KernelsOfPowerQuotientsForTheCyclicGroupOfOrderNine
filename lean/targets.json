@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0215f8c69114ac0c34c269c9ceb28841a162216a5a382aefd3eeebb0cd7f2544",
-      "source": {
-        "revision": "6d4e684ce0c31ccc4692a959f6b1669af1195244",
-        "path": "README.md",
-        "sha256": "6c7c965a492ff0924ecb540274e9e713ab081e96cb8ff69cdfb9553c7616c495",
-        "authors": [
-          "Fırat Ateş"
-        ],
-        "locator": "Page thirty-three, part B of Problem Seven dot One, the final sentence on the smallest unresolved case.",
-        "prior_credit": "Fırat Ateş posed the kernel problem, isolated this cyclic case, and reported the upper bound supplied by permutation representations."
-      },
       "reading": {
         "en": {
           "statement": "Let $G=\\mathbb Z/9\\mathbb Z$ and $H=3G$. For each admissible family of bijections satisfying the assumptions below, determine the kernel of the canonical homomorphism $G\\to M_3$. The paper reports eighteen families for which it establishes only that the kernel lies in $H$. Give a necessary and sufficient condition on the family for the kernel to be trivial and for it to be $H$.",
@@ -35,7 +23,43 @@
           "title": "九阶循环群在陪集幂关系商中的核",
           "value": "完整分类给出原循环群嵌入商群的条件，并判明何时三阶子群在商群中变为平凡子群。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零元素总在核中。κ|H 只有恒等与取负两种。t=0 的立方关系为 y³=1。保持陪集的族在冻结题域之外。",
+        "correspondence": {
+          "conclusion": "对任意合格族和任意 g，典范映射的核成员关系等价于 g=0 或 κ(3)=6 且 g∈H。由于 κ|H 是自同构，等价地，κ 固定 3 时核平凡，κ 将 3 送到 6 时核为 H。",
+          "correspondence": "互逆的 κ 参数化保留全部状态、输入和前提。稳定字母表示中的关系正规闭包保留原群到幂关系商的典范映射。Lean 的逐元素双条件落实 README 所求的精确分类。两案分别由 27 点仿射表示和三阶生成元的商表示判定。 https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=6",
+          "definitions": "右陪集 H+a 对应一个状态。Ateş 的式 (9) 用基态双射 κ 参数化输出族，θ_{H+a}(g)=κ(a+g)−κ(a)。M₃ 为相对表示加上所有状态的立方关系所得的商。冻结 Target 用式 (10) 的稳定字母表示，取 u 对应 G 的生成元 1，y 对应基态。 https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=3 https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=6",
+          "hypotheses": "量化每一可容许双射族。Lean 写成任意 ZMod 9 的自双射 κ，并要求对 h∈H、g∈G 满足 κ(h+g)=κ(h)+κ(g)。另外分别要求存在打破陪集保持的 g 和存在某状态的三次迭代在某输入上非恒等。两项独立存在量化都保留在冻结文本中。 https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=8 https://arxiv.org/pdf/2612.18299v1#page=33",
+          "reviewer": "site-review-oo_65s9VdeHyFjyJXQHOquTlo-BpEFeucujHb48mCu4",
+          "scope": "审查覆盖第 7.1(b) 题明确列出的最小实例的题面、引用、量词、归功与冻结 Target 的数学含义。原文将该实例列作未决并给出计算上界。实施件提供精确判据及非形式化推导。冻结 Lean 文本的核对采用静态审查。 https://arxiv.org/pdf/2612.18299v1#page=33",
+          "source_statement": "Fırat Ateş，《Relations among coset generators in Zappa–Szép products》，arXiv:2612.18299v1，2026 年 12 月 11 日，第 7.1(b) 题，印刷页与 PDF 页均为 33。作者请求确定不保持陪集且某状态的输出的 n 次迭代非恒等时的 G→Mₙ 的核，并明确指出 G=Z/9Z、H=3G、n=3 的最小未决实例。冻结 README 第 5、9 行分别给出特化的题面和定位。 https://arxiv.org/pdf/2612.18299v1#page=33"
+        },
+        "dependencies": "Target 导入 Mathlib，使用 ZMod、Equiv、FreeGroup、Fin 和 Subgroup.normalClosure。原文对应式 (1)、(2)、(9)、命题 2.1 及式 (10)、引理 4.2(a) 和第 7.1(b) 题。核分类的数学复核用循环群子群结构及明确的有限置换表示。",
+        "domains": "G 固定为加法群 Z/9Z，H=3G，状态为三个实际右陪集。κ 遍历 ZMod 9 的自双射并依次受三项前提筛选。M₃ 在关系表示中是群，核是 G 的子群。",
+        "evidence": {
+          "audit_sha256": "5f1f5e9a34b8493633e9be3fb45392fef4c7696cf1f0c6a018be8910cf095030",
+          "owner_pull_request": 1,
+          "proposal_sha256": "65c7510ba1a39d017d5b670823bbf01c519ea2e4381fb67956c44866369fc1e4"
+        },
+        "nonvacuity": "H 的两种自同构各有九个合格延拓，因为两个非零陪集必须交换，而各代表的像各有三个选择。换位的三次迭代仍交换非零陪集，所以三次非恒等前提均有见证。两种核各出现九次。",
+        "preparer": "site-publication-6d4e684ce0c31ccc4692a959f6b1669af1195244",
+        "reviewer": "site-review-oo_65s9VdeHyFjyJXQHOquTlo-BpEFeucujHb48mCu4",
+        "source_sha256": "6c7c965a492ff0924ecb540274e9e713ab081e96cb8ff69cdfb9553c7616c495",
+        "target_digest": "0215f8c69114ac0c34c269c9ceb28841a162216a5a382aefd3eeebb0cd7f2544"
+      },
+      "source": {
+        "authors": [
+          "Fırat Ateş"
+        ],
+        "locator": "Page thirty-three, part B of Problem Seven dot One, the final sentence on the smallest unresolved case.",
+        "path": "README.md",
+        "prior_credit": "Fırat Ateş posed the kernel problem, isolated this cyclic case, and reported the upper bound supplied by permutation representations.",
+        "revision": "6d4e684ce0c31ccc4692a959f6b1669af1195244",
+        "sha256": "6c7c965a492ff0924ecb540274e9e713ab081e96cb8ff69cdfb9553c7616c495"
+      },
+      "state": "ready",
+      "target_digest": "0215f8c69114ac0c34c269c9ceb28841a162216a5a382aefd3eeebb0cd7f2544"
     }
   }
 }
