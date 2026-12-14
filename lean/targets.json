@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-183340-24F7-KernelsOfPowerQuotientsForTheCyclicGroupOfOrderNine",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0215f8c69114ac0c34c269c9ceb28841a162216a5a382aefd3eeebb0cd7f2544",
+      "source": {
+        "revision": "6d4e684ce0c31ccc4692a959f6b1669af1195244",
+        "path": "README.md",
+        "sha256": "6c7c965a492ff0924ecb540274e9e713ab081e96cb8ff69cdfb9553c7616c495",
+        "authors": [
+          "Fırat Ateş"
+        ],
+        "locator": "Page thirty-three, part B of Problem Seven dot One, the final sentence on the smallest unresolved case.",
+        "prior_credit": "Fırat Ateş posed the kernel problem, isolated this cyclic case, and reported the upper bound supplied by permutation representations."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G=\\mathbb Z/9\\mathbb Z$ and $H=3G$. For each admissible family of bijections satisfying the assumptions below, determine the kernel of the canonical homomorphism $G\\to M_3$. The paper reports eighteen families for which it establishes only that the kernel lies in $H$. Give a necessary and sufficient condition on the family for the kernel to be trivial and for it to be $H$.",
+          "title": "Kernels of power quotients for the cyclic group of order nine",
+          "value": "An exact classification specifies when the original cyclic group embeds in the quotient and when its subgroup of order three vanishes."
+        },
+        "zh": {
+          "statement": "设 $G=\\mathbb Z/9\\mathbb Z$，$H=3G$。对满足下列假设的每个可容许双射族，确定典范同态 $G\\to M_3$ 的核。原文报告，在十八个族中只知核包含于 $H$。分别给出核为平凡子群和核为 $H$ 的充要条件。",
+          "title": "九阶循环群在陪集幂关系商中的核",
+          "value": "完整分类给出原循环群嵌入商群的条件，并判明何时三阶子群在商群中变为平凡子群。"
+        }
+      }
+    }
+  }
 }
